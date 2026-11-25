@@ -1,0 +1,277 @@
+plugins {
+    id 'fabric-loom' version "${loom_version}"
+    id 'com.modrinth.minotaur' version '2.10.0'
+    id 'net.darkhax.curseforgegradle' version '1.1.28'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+// Headless in-world tests (Fabric GameTest) and the screenshot showcase. Not shipped in the mod jar.
+sourceSets {
+    gametest {
+        compileClasspath += main.compileClasspath + main.output
+        runtimeClasspath += main.runtimeClasspath + main.output
+    }
+}
+afterEvaluate {
+    sourceSets.gametest.compileClasspath += sourceSets.client.compileClasspath + sourceSets.client.output
+    sourceSets.gametest.runtimeClasspath += sourceSets.client.runtimeClasspath + sourceSets.client.output
+}
+
+loom {
+    // Client-only code (renderers, keybinds, HUD, model mixins) lives in src/client, so a dedicated server never loads it.
+    splitEnvironmentSourceSets()
+
+    mods {
+        "chaincannon" {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+        "chaincannon-gametest" {
+            sourceSet sourceSets.gametest
+        }
+    }
+
+    runs {
+        // ./gradlew runGametest -> boots a dedicated test server, runs every @GameTest, exits non-zero on failure.
+        gametest {
+            server()
+            name = "Game Test"
+            vmArg "-Dfabric-api.gametest"
+            vmArg "-Dfabric-api.gametest.report-file=${project.layout.buildDirectory.get()}/gametest/junit.xml"
+            runDir "build/gametest"
+            source sourceSets.gametest
+        }
+        // ./gradlew runShowcase -> a real client poses the cannon, the hook and a climbing player and saves screenshots to build/showcase/screenshots/.
+        showcase {
+            client()
+            name = "Showcase"
+            vmArg "-Dchaincannon.showcase=true"
+            vmArg "-Dchaincannon.showcase.scenes=${project.findProperty('scenes') ?: 'all'}"
+            programArgs "--width", "960", "--height", "540"
+            runDir "build/showcase"
+            source sourceSets.gametest
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+}
+
+// ---- Production load tests (never part of the jar or of `build`). They run the remapped release jar the way players do (intermediary
+// names, real Fabric Loader), with Fabric API only or with common mods from Modrinth:
+//   ./gradlew prodClient | prodClientCompat      client, Fabric API only | + Mod Menu, Sodium, Iris, Lithium
+//   ./gradlew prodServer | prodServerCompat      dedicated server (writes eula=true in its own run folder), Fabric API only | + Lithium
+// Pass -PprodArgs="--quickPlayMultiplayer localhost:25565" to make a client join a running test server.
+repositories {
+    exclusiveContent {
+        forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
+}
+configurations {
+    prodFabricApi { transitive = false }
+    compatClientMods { transitive = false }
+    compatServerMods { transitive = false }
+}
+dependencies {
+    prodFabricApi "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    compatClientMods "maven.modrinth:modmenu:11.0.5"
+    compatClientMods "maven.modrinth:sodium:mc1.21.1-0.8.13-fabric"
+    compatClientMods "maven.modrinth:iris:1.8.14-beta.1+1.21.1-fabric"
+    compatClientMods "maven.modrinth:lithium:mc1.21.1-0.15.4-fabric"
+    compatServerMods "maven.modrinth:lithium:mc1.21.1-0.15.4-fabric"
+}
+def prodRun = { String name, Class type, boolean compat, boolean client ->
+    tasks.register(name, type) {
+        group = 'verification'
+        description = "Runs the release jar on a production ${client ? 'client' : 'dedicated server'}${compat ? ' with common mods' : ''}."
+        mods.from(tasks.named('remapJar'), configurations.prodFabricApi)
+        if (compat) mods.from(client ? configurations.compatClientMods : configurations.compatServerMods)
+        runDir = layout.buildDirectory.dir("prod/${name}")
+        jvmArgs.add("-Xlog:class+load=info:file=classes.log")
+        def user = project.findProperty('prodUser') ?: 'Tester'
+        if (client) programArgs.addAll('--username', user.toString())
+        def extra = project.findProperty('prodArgs')
+        if (extra) programArgs.addAll(extra.toString().split(' ').toList())
+        if (!client) {
+            minecraftVersion = project.minecraft_version
+            loaderVersion = project.loader_version
+            def dir = layout.buildDirectory.dir("prod/${name}")
+            doFirst {
+                def d = dir.get().asFile
+                d.mkdirs()
+                new File(d, 'eula.txt').text = 'eula=true\n'
+                new File(d, 'server.properties').text = 'online-mode=false\nlevel-seed=4\nspawn-protection=0\nview-distance=6\n'
+            }
+        }
+    }
+}
+prodRun('prodClient', net.fabricmc.loom.task.prod.ClientProductionRunTask, false, true)
+prodRun('prodClientCompat', net.fabricmc.loom.task.prod.ClientProductionRunTask, true, true)
+prodRun('prodServer', net.fabricmc.loom.task.prod.ServerProductionRunTask, false, false)
+prodRun('prodServerCompat', net.fabricmc.loom.task.prod.ServerProductionRunTask, true, false)
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 21
+}
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+jar {
+    from('LICENSE') {
+        rename { "${it}_${project.base.archivesName.get()}" }
+    }
+    from('CREDITS.md') {
+        rename { "CREDITS_${project.base.archivesName.get()}.md" }
+    }
+}
+
+// ./gradlew checkReleaseJar (also part of `check`/`build`): the remapped release jar must hold the mod's metadata, icon, mixin configs,
+// assets, data and license, with the right version, and nothing from tests, the showcase, tools, reference audio or run folders.
+tasks.register('checkReleaseJar') {
+    group = 'verification'
+    description = 'Checks the contents of the remapped release jar.'
+    def jarFile = tasks.named('remapJar').flatMap { it.archiveFile }
+    def licenseName = "LICENSE_${project.base.archivesName.get()}".toString()
+    def expectedVersion = project.version.toString()
+    inputs.file(jarFile)
+    doLast {
+        def f = jarFile.get().asFile
+        def names = new java.util.zip.ZipFile(f).withCloseable { z -> z.entries().collect { it.name } }
+        def required = ['fabric.mod.json', 'assets/chaincannon/icon.png', 'chaincannon.mixins.json', 'chaincannon.client.mixins.json',
+                        'assets/chaincannon/sounds.json', 'assets/chaincannon/lang/en_us.json', licenseName,
+                        "CREDITS_${project.base.archivesName.get()}.md".toString()]
+        def missing = required.findAll { !names.contains(it) }
+        if (!names.any { it.startsWith('data/chaincannon/recipe/') }) missing << 'data/chaincannon/recipe/'
+        if (!names.any { it.startsWith('com/chaincannon/client/') }) missing << 'com/chaincannon/client/ (client classes)'
+        def forbidden = names.findAll { n ->
+            n.toLowerCase().contains('gametest') || n.toLowerCase().contains('showcase') || n.contains('slices/') ||
+                n.startsWith('reference/') || n.startsWith('tools/') || n.startsWith('run/') ||
+                n.toLowerCase() ==~ /.*\.(wav|flac|aif|aiff|mp3|py|csv|html|psd|xcf|blend)$/
+        }
+        def meta = new java.util.zip.ZipFile(f).withCloseable { z -> new groovy.json.JsonSlurper().parse(z.getInputStream(z.getEntry('fabric.mod.json'))) }
+        def problems = []
+        if (missing) problems << "missing: ${missing.join(', ')}"
+        if (forbidden) problems << "must not be shipped: ${forbidden.join(', ')}"
+        if (meta.version != expectedVersion) problems << "fabric.mod.json version ${meta.version} != ${expectedVersion}"
+        if (meta.license != 'MIT') problems << "license ${meta.license} != MIT"
+        if (problems) throw new GradleException("checkReleaseJar: ${f.name}: ${problems.join('; ')}")
+        logger.lifecycle("checkReleaseJar: ${f.name} OK (${names.size()} entries, ${String.format('%.0f', f.length() / 1024d)} KiB)")
+    }
+}
+tasks.named('check') { dependsOn 'checkReleaseJar' }
+
+// ---- Release uploads (see RELEASING.md) ----------------------------------------------------------------------------------------------
+//   ./gradlew publishMod -PdryRun   build, gametests, jar check, then show what would go to Modrinth and CurseForge (nothing is sent)
+//   ./gradlew publishMod            upload; needs MODRINTH_TOKEN, MODRINTH_PROJECT_ID, CURSEFORGE_TOKEN, CURSEFORGE_PROJECT_ID
+// Release type: release_type in gradle.properties. Changelog: release/changelog.md. Tokens only ever come from the environment.
+def dryRun = project.hasProperty('dryRun')
+def releaseType = project.findProperty('release_type')?.toString() ?: 'beta'
+def changelogFile = file('release/changelog.md')
+def changelogText = changelogFile.isFile() ? changelogFile.getText('UTF-8') : ''
+def releaseEnvNames = ['MODRINTH_TOKEN', 'MODRINTH_PROJECT_ID', 'CURSEFORGE_TOKEN', 'CURSEFORGE_PROJECT_ID']
+def releaseEnv = releaseEnvNames.collectEntries { [(it): System.getenv(it) ?: ''] }
+
+tasks.register('checkReleaseEnv') {
+    group = 'publishing'
+    description = 'Fails with a clear message when release settings or upload credentials are missing.'
+    doLast {
+        def problems = []
+        if (!(releaseType in ['alpha', 'beta', 'release'])) problems << "release_type in gradle.properties must be alpha, beta or release (is '${releaseType}')"
+        if (!changelogText.trim()) problems << "release/changelog.md is missing or empty"
+        if (project.version.toString().toUpperCase().contains('SNAPSHOT')) problems << "version ${project.version} is a snapshot"
+        def missing = releaseEnvNames.findAll { !releaseEnv[it] }
+        if (missing && !dryRun) {
+            problems << "missing environment variable(s): ${missing.join(', ')}. Set them in your shell (never in a file in the project), " +
+                "see RELEASING.md, or add -PdryRun to test without uploading"
+        }
+        if (releaseEnv.CURSEFORGE_PROJECT_ID && !(releaseEnv.CURSEFORGE_PROJECT_ID ==~ /\d+/)) problems << "CURSEFORGE_PROJECT_ID must be the numeric project id"
+        if (problems) throw new GradleException("Release check failed:\n  - " + problems.join("\n  - "))
+        logger.lifecycle("Release check: version ${project.version}, ${releaseType}, changelog ${changelogText.readLines().size()} lines" +
+            (dryRun ? ", DRY RUN (nothing is uploaded${missing ? '; not set: ' + missing.join(', ') : ''})" : ", uploading"))
+    }
+}
+
+modrinth {
+    token = releaseEnv.MODRINTH_TOKEN ?: 'dry-run'
+    projectId = releaseEnv.MODRINTH_PROJECT_ID ?: 'chain-cannon'
+    versionNumber = project.version.toString()
+    versionName = "Chain Cannon ${project.version}"
+    versionType = releaseType
+    uploadFile = tasks.named('remapJar')
+    additionalFiles = [tasks.named('remapSourcesJar')]
+    gameVersions = [project.minecraft_version.toString()]
+    loaders = ['fabric']
+    changelog = changelogText
+    debugMode = dryRun
+    dependencies {
+        required.project 'fabric-api'
+    }
+}
+
+tasks.register('publishCurseForge', net.darkhax.curseforgegradle.TaskPublishCurseForge) {
+    group = 'publishing'
+    description = 'Uploads the release jar (and the sources jar) to CurseForge.'
+    apiToken = releaseEnv.CURSEFORGE_TOKEN ?: 'dry-run'
+    debugMode = dryRun
+    def mainFile = upload(releaseEnv.CURSEFORGE_PROJECT_ID ?: '0', tasks.named('remapJar'))
+    mainFile.displayName = "Chain Cannon ${project.version}"
+    mainFile.releaseType = releaseType
+    mainFile.changelog = changelogText
+    mainFile.changelogType = 'markdown'
+    mainFile.addModLoader('Fabric')
+    mainFile.addGameVersion(project.minecraft_version.toString())
+    mainFile.addJavaVersion('Java 21')
+    mainFile.addEnvironment('Client', 'Server')
+    mainFile.addRequirement('fabric-api')
+    mainFile.withAdditionalFile(tasks.named('remapSourcesJar'))
+}
+
+tasks.named('modrinth') { dependsOn 'checkReleaseEnv', 'build', 'runGametest' }
+['build', 'runGametest', 'remapJar', 'remapSourcesJar'].each { n -> tasks.named(n) { mustRunAfter 'checkReleaseEnv' } }
+tasks.named('publishCurseForge') {
+    dependsOn 'checkReleaseEnv', 'build', 'runGametest'
+    mustRunAfter 'modrinth'                                   // run alone to retry CurseForge without re-uploading to Modrinth
+    // CurseForgeGradle asks the CurseForge API for its version list even in debug mode, so a dry run without a token prints the
+    // metadata instead; with CURSEFORGE_TOKEN set, -PdryRun runs the plugin's own debug mode (validated, nothing uploaded).
+    def cfToken = releaseEnv.CURSEFORGE_TOKEN
+    onlyIf('a CurseForge token is set, or this is a real upload') { !dryRun || cfToken }
+}
+tasks.register('describeCurseForgeUpload') {
+    group = 'publishing'
+    description = 'Prints what publishCurseForge would send (used by dry runs without a token).'
+    def jarName = tasks.named('remapJar').flatMap { it.archiveFileName }
+    def srcName = tasks.named('remapSourcesJar').flatMap { it.archiveFileName }
+    onlyIf { dryRun && !releaseEnv.CURSEFORGE_TOKEN }
+    doLast {
+        logger.lifecycle("CurseForge dry run (no CURSEFORGE_TOKEN, so not checked against the API): project ${releaseEnv.CURSEFORGE_PROJECT_ID ?: '<CURSEFORGE_PROJECT_ID>'}, " +
+            "file ${jarName.get()} + ${srcName.get()}, \"Chain Cannon ${project.version}\", ${releaseType}, Fabric, ${project.minecraft_version}, Java 21, Client + Server, " +
+            "requires fabric-api, changelog ${changelogText.readLines().size()} lines (markdown)")
+    }
+}
+tasks.register('publishMod') {
+    group = 'publishing'
+    description = 'Uploads the release to Modrinth and CurseForge (-PdryRun: validate only).'
+    dependsOn 'modrinth', 'publishCurseForge', 'describeCurseForgeUpload'
+}

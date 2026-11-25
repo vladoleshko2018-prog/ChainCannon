@@ -1,0 +1,19 @@
+.gradle/
+build/
+out/
+run/
+bin/
+*.iml
+.idea/
+.vscode/
+remappedSrc/
+tools/__pycache__/
+tools/audio/__pycache__/
+tools/audio/_build/
+tools/audio/slices/*
+!tools/audio/slices/_deleted.txt
+# release credentials must never be committed
+.env
+*.env
+secrets.properties
+*.token
