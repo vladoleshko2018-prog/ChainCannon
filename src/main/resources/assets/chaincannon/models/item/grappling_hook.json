@@ -1,0 +1,28 @@
+{
+  "textures": {
+    "particle": "chaincannon:item/hook/hook_iron",
+    "hook_iron": "chaincannon:item/hook/hook_iron",
+    "hook_copper": "chaincannon:item/hook/hook_copper"
+  },
+  "display": {
+    "thirdperson_righthand": { "rotation": [90, 0, 0], "translation": [0, 2, 1], "scale": [0.5, 0.5, 0.5] },
+    "thirdperson_lefthand": { "rotation": [90, 0, 0], "translation": [0, 2, 1], "scale": [0.5, 0.5, 0.5] },
+    "firstperson_righthand": { "rotation": [0, 0, 0], "translation": [-1, 2, -2], "scale": [0.5, 0.5, 0.5] },
+    "firstperson_lefthand": { "rotation": [0, 0, 0], "translation": [-1, 2, -2], "scale": [0.5, 0.5, 0.5] },
+    "head": { "rotation": [0, 180, 0], "translation": [0, 4, 0], "scale": [0.8, 0.8, 0.8] }
+  },
+  "elements": [
+    { "from": [7.25, 7.25, 2], "to": [8.75, 8.75, 12], "faces": { "north": { "texture": "#hook_iron" }, "south": { "texture": "#hook_iron" }, "east": { "texture": "#hook_iron" }, "west": { "texture": "#hook_iron" }, "up": { "texture": "#hook_iron" }, "down": { "texture": "#hook_iron" } } },
+    { "from": [7.5, 7.5, 0.5], "to": [8.5, 8.5, 2], "faces": { "north": { "texture": "#hook_iron" }, "south": { "texture": "#hook_iron" }, "east": { "texture": "#hook_iron" }, "west": { "texture": "#hook_iron" }, "up": { "texture": "#hook_iron" }, "down": { "texture": "#hook_iron" } } },
+    { "from": [3, 7.25, 3], "to": [13, 8.75, 4.5], "faces": { "north": { "texture": "#hook_iron" }, "south": { "texture": "#hook_iron" }, "east": { "texture": "#hook_iron" }, "west": { "texture": "#hook_iron" }, "up": { "texture": "#hook_iron" }, "down": { "texture": "#hook_iron" } } },
+    { "from": [7.25, 3, 3], "to": [8.75, 13, 4.5], "faces": { "north": { "texture": "#hook_iron" }, "south": { "texture": "#hook_iron" }, "east": { "texture": "#hook_iron" }, "west": { "texture": "#hook_iron" }, "up": { "texture": "#hook_iron" }, "down": { "texture": "#hook_iron" } } },
+    { "from": [3, 7.25, 4.5], "to": [4.5, 8.75, 7.5], "faces": { "north": { "texture": "#hook_iron" }, "south": { "texture": "#hook_iron" }, "east": { "texture": "#hook_iron" }, "west": { "texture": "#hook_iron" }, "up": { "texture": "#hook_iron" }, "down": { "texture": "#hook_iron" } } },
+    { "from": [11.5, 7.25, 4.5], "to": [13, 8.75, 7.5], "faces": { "north": { "texture": "#hook_iron" }, "south": { "texture": "#hook_iron" }, "east": { "texture": "#hook_iron" }, "west": { "texture": "#hook_iron" }, "up": { "texture": "#hook_iron" }, "down": { "texture": "#hook_iron" } } },
+    { "from": [7.25, 3, 4.5], "to": [8.75, 4.5, 7.5], "faces": { "north": { "texture": "#hook_iron" }, "south": { "texture": "#hook_iron" }, "east": { "texture": "#hook_iron" }, "west": { "texture": "#hook_iron" }, "up": { "texture": "#hook_iron" }, "down": { "texture": "#hook_iron" } } },
+    { "from": [7.25, 11.5, 4.5], "to": [8.75, 13, 7.5], "faces": { "north": { "texture": "#hook_iron" }, "south": { "texture": "#hook_iron" }, "east": { "texture": "#hook_iron" }, "west": { "texture": "#hook_iron" }, "up": { "texture": "#hook_iron" }, "down": { "texture": "#hook_iron" } } },
+    { "from": [6.75, 6.75, 7.5], "to": [9.25, 9.25, 9], "faces": { "north": { "texture": "#hook_copper" }, "south": { "texture": "#hook_copper" }, "east": { "texture": "#hook_copper" }, "west": { "texture": "#hook_copper" }, "up": { "texture": "#hook_copper" }, "down": { "texture": "#hook_copper" } } },
+    { "from": [7.5, 6, 12], "to": [8.5, 7, 15], "faces": { "north": { "texture": "#hook_iron" }, "south": { "texture": "#hook_iron" }, "east": { "texture": "#hook_iron" }, "west": { "texture": "#hook_iron" }, "up": { "texture": "#hook_iron" }, "down": { "texture": "#hook_iron" } } },
+    { "from": [7.5, 9, 12], "to": [8.5, 10, 15], "faces": { "north": { "texture": "#hook_iron" }, "south": { "texture": "#hook_iron" }, "east": { "texture": "#hook_iron" }, "west": { "texture": "#hook_iron" }, "up": { "texture": "#hook_iron" }, "down": { "texture": "#hook_iron" } } },
+    { "from": [7.5, 6, 15], "to": [8.5, 10, 16], "faces": { "north": { "texture": "#hook_iron" }, "south": { "texture": "#hook_iron" }, "east": { "texture": "#hook_iron" }, "west": { "texture": "#hook_iron" }, "up": { "texture": "#hook_iron" }, "down": { "texture": "#hook_iron" } } }
+  ]
+}

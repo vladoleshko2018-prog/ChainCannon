@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "I I",
+    " C ",
+    " N "
+  ],
+  "key": {
+    "I": { "item": "minecraft:iron_ingot" },
+    "C": { "item": "minecraft:copper_ingot" },
+    "N": { "item": "minecraft:chain" }
+  },
+  "result": { "id": "chaincannon:grappling_hook", "count": 2 }
+}

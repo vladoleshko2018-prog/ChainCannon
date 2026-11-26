@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "chaincannon:item/grappling_hook_icon"
+  }
+}

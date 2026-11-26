@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "chaincannon",
+  "version": "${version}",
+  "name": "Chain Cannon",
+  "description": "A handheld cannon that fires a grappling hook on a chain: reel yourself up cliffs, or string lasting chains between blocks and climb or slide along them. Vanilla look, Fabric API only.",
+  "authors": [
+    "LindIce"
+  ],
+  "contact": {},
+  "license": "MIT",
+  "icon": "assets/chaincannon/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.chaincannon.ChainCannon"
+    ],
+    "client": [
+      "com.chaincannon.client.ChainCannonClient"
+    ]
+  },
+  "mixins": [
+    "chaincannon.mixins.json",
+    {
+      "config": "chaincannon.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": ">=0.116.17"
+  }
+}

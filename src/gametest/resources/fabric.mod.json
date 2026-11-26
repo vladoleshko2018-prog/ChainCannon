@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "chaincannon-gametest",
+  "version": "1.0.0",
+  "name": "Chain Cannon GameTests",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": ["com.chaincannon.gametest.ChainCannonTests", "com.chaincannon.gametest.ChainModesTests", "com.chaincannon.gametest.ChainSlideTests", "com.chaincannon.gametest.ChainMantleTests", "com.chaincannon.gametest.ChainHandTests"],
+    "client": ["com.chaincannon.gametest.Showcase", "com.chaincannon.gametest.ListingShots"]
+  },
+  "depends": {
+    "chaincannon": "*",
+    "fabric-gametest-api-v1": "*"
+  }
+}

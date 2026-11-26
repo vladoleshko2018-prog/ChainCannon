@@ -1,0 +1,14 @@
+{
+  "parent": "chaincannon:first_climb",
+  "display": {
+    "icon": { "id": "chaincannon:chain_extender" },
+    "title": { "translate": "advancements.chaincannon.first_bridge.title" },
+    "description": { "translate": "advancements.chaincannon.first_bridge.description" },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "bridged": { "trigger": "minecraft:impossible" }
+  }
+}

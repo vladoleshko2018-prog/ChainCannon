@@ -1,0 +1,10 @@
+{
+  "parent": "chaincannon:item/chain_cannon_empty",
+  "display": {
+    "thirdperson_righthand": { "rotation": [106, 0, 0], "translation": [0, 1, 3.5], "scale": [0.7, 0.7, 0.7] },
+    "thirdperson_lefthand": { "rotation": [106, 0, 0], "translation": [0, 1, 3.5], "scale": [0.7, 0.7, 0.7] },
+    "firstperson_righthand": { "rotation": [14, 0, 0], "translation": [-0.5, 2.5, 4], "scale": [0.55, 0.55, 0.55] },
+    "firstperson_lefthand": { "rotation": [14, 0, 0], "translation": [-0.5, 2.5, 4], "scale": [0.55, 0.55, 0.55] },
+    "head": { "rotation": [0, 180, 0], "translation": [0, 4, 0], "scale": [0.8, 0.8, 0.8] }
+  }
+}

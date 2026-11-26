@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " CI",
+    "NII",
+    "P  "
+  ],
+  "key": {
+    "I": { "item": "minecraft:iron_ingot" },
+    "C": { "item": "minecraft:copper_ingot" },
+    "N": { "item": "minecraft:chain" },
+    "P": { "item": "minecraft:oak_planks" }
+  },
+  "result": { "id": "chaincannon:chain_cannon", "count": 1 }
+}

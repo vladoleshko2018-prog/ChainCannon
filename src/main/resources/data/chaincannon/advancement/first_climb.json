@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:adventure/root",
+  "display": {
+    "icon": { "id": "chaincannon:chain_cannon" },
+    "title": { "translate": "advancements.chaincannon.first_climb.title" },
+    "description": { "translate": "advancements.chaincannon.first_climb.description" },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "climbed": { "trigger": "minecraft:impossible" }
+  }
+}

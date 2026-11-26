@@ -1,0 +1,370 @@
+{
+  "item.chain_cannon.fire": {
+    "subtitle": "subtitles.chaincannon.fire",
+    "sounds": [
+      "chaincannon:fire1",
+      "chaincannon:fire2",
+      "chaincannon:fire3"
+    ]
+  },
+  "item.chain_cannon.reload": {
+    "subtitle": "subtitles.chaincannon.reload",
+    "sounds": [
+      "chaincannon:reload1",
+      "chaincannon:reload2"
+    ]
+  },
+  "entity.grapple_hook.impact": {
+    "subtitle": "subtitles.chaincannon.impact",
+    "sounds": [
+      "chaincannon:impact1",
+      "chaincannon:impact2",
+      "chaincannon:impact3"
+    ]
+  },
+  "entity.grapple_hook.bounce": {
+    "subtitle": "subtitles.chaincannon.bounce",
+    "sounds": [
+      "chaincannon:bounce1",
+      "chaincannon:bounce2"
+    ]
+  },
+  "entity.grapple_hook.rattle": {
+    "subtitle": "subtitles.chaincannon.rattle",
+    "sounds": [
+      "chaincannon:rattle"
+    ]
+  },
+  "entity.grapple_hook.release": {
+    "subtitle": "subtitles.chaincannon.release",
+    "sounds": [
+      "chaincannon:release1",
+      "chaincannon:release2"
+    ]
+  },
+  "entity.grapple_hook.break": {
+    "subtitle": "subtitles.chaincannon.break",
+    "sounds": [
+      "chaincannon:break1",
+      "chaincannon:break2"
+    ]
+  },
+  "block.chain_line.anchor": {
+    "subtitle": "subtitles.chaincannon.anchor",
+    "sounds": [
+      "chaincannon:anchor1",
+      "chaincannon:anchor2"
+    ]
+  },
+  "block.chain_line.creak": {
+    "subtitle": "subtitles.chaincannon.creak",
+    "sounds": [
+      "chaincannon:creak"
+    ]
+  },
+  "chain_grab_hand": {
+    "subtitle": "subtitles.chaincannon.chain_grab_hand",
+    "sounds": [
+      {
+        "name": "chaincannon:chain/hand1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "chaincannon:chain/hand2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "chaincannon:chain/hand3",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "chaincannon:chain/hand4",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "chaincannon:chain/hand5",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "chain_slide": {
+    "subtitle": "subtitles.chaincannon.chain_slide",
+    "sounds": [
+      {
+        "name": "chaincannon:chain/slide",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "chain_tension": {
+    "subtitle": "subtitles.chaincannon.chain_tension",
+    "sounds": [
+      {
+        "name": "chaincannon:chain/tension",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "chain_hang_idle": {
+    "subtitle": "subtitles.chaincannon.chain_hang_idle",
+    "sounds": [
+      {
+        "name": "chaincannon:chain/idle1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "chaincannon:chain/idle2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "chaincannon:chain/idle3",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "chain_grab": {
+    "subtitle": "subtitles.chaincannon.chain_grab",
+    "sounds": [
+      {
+        "name": "chaincannon:chain/grab1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "chaincannon:chain/grab2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "chaincannon:chain/grab3",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "chaincannon:chain/grab4",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "chain_release": {
+    "subtitle": "subtitles.chaincannon.chain_release",
+    "sounds": [
+      {
+        "name": "chaincannon:chain/release1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "chaincannon:chain/release2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "chaincannon:chain/release3",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "chaincannon:chain/release4",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "chain_jump_off": {
+    "subtitle": "subtitles.chaincannon.chain_jump_off",
+    "sounds": [
+      {
+        "name": "chaincannon:chain/jump1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "chaincannon:chain/jump2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "chaincannon:chain/jump3",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "chaincannon:chain/jump4",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "grip_warning": {
+    "subtitle": "subtitles.chaincannon.grip_warning",
+    "sounds": [
+      {
+        "name": "chaincannon:chain/grip_warning1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "chaincannon:chain/grip_warning2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "chaincannon:chain/grip_warning3",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "cannon_fire": {
+    "subtitle": "subtitles.chaincannon.cannon_fire",
+    "sounds": [
+      {
+        "name": "chaincannon:chain/fire1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "chaincannon:chain/fire2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "chaincannon:chain/fire3",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "chaincannon:chain/fire4",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "hook_impact_stone": {
+    "subtitle": "subtitles.chaincannon.hook_impact_stone",
+    "sounds": [
+      {
+        "name": "chaincannon:chain/impact_stone1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "chaincannon:chain/impact_stone2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "chaincannon:chain/impact_stone3",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "chaincannon:chain/impact_stone4",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "hook_impact_wood": {
+    "subtitle": "subtitles.chaincannon.hook_impact_wood",
+    "sounds": [
+      {
+        "name": "chaincannon:chain/impact_wood1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "chaincannon:chain/impact_wood2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "chaincannon:chain/impact_wood3",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "chaincannon:chain/impact_wood4",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "hook_impact_metal": {
+    "subtitle": "subtitles.chaincannon.hook_impact_metal",
+    "sounds": [
+      {
+        "name": "chaincannon:chain/impact_metal1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "chaincannon:chain/impact_metal2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "chaincannon:chain/impact_metal3",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "chaincannon:chain/impact_metal4",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "hook_impact_generic": {
+    "subtitle": "subtitles.chaincannon.hook_impact_generic",
+    "sounds": [
+      {
+        "name": "chaincannon:chain/impact_generic1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "chaincannon:chain/impact_generic2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "chaincannon:chain/impact_generic3",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "grapple_pull_loop": {
+    "subtitle": "subtitles.chaincannon.grapple_pull_loop",
+    "sounds": [
+      {
+        "name": "chaincannon:chain/pull_loop",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "chain_snap": {
+    "subtitle": "subtitles.chaincannon.chain_snap",
+    "sounds": [
+      {
+        "name": "chaincannon:chain/snap1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "chaincannon:chain/snap2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "chaincannon:chain/snap3",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "chaincannon:chain/snap4",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "chain_stress": {
+    "subtitle": "subtitles.chaincannon.chain_stress",
+    "sounds": [
+      {
+        "name": "chaincannon:chain/stress1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "chaincannon:chain/stress2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "chaincannon:chain/stress3",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "chain_mantle": {
+    "subtitle": "subtitles.chaincannon.chain_mantle",
+    "sounds": [
+      {
+        "name": "chaincannon:chain/mantle1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "chaincannon:chain/mantle2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "chaincannon:chain/mantle3",
+        "attenuation_distance": 16
+      }
+    ]
+  }
+}

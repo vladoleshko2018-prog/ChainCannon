@@ -1,0 +1,14 @@
+{
+  "parent": "chaincannon:first_slide",
+  "display": {
+    "icon": { "id": "chaincannon:chain_cannon" },
+    "title": { "translate": "advancements.chaincannon.long_slide.title" },
+    "description": { "translate": "advancements.chaincannon.long_slide.description" },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "slid_far": { "trigger": "minecraft:impossible" }
+  }
+}

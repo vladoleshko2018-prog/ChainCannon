@@ -1,0 +1,19 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_chain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [ { "items": "minecraft:chain" } ] }
+    },
+    "has_copper": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [ { "items": "minecraft:copper_ingot" } ] }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": { "recipe": "chaincannon:chain_extender" }
+    }
+  },
+  "requirements": [ [ "has_chain", "has_copper", "has_the_recipe" ] ],
+  "rewards": { "recipes": [ "chaincannon:chain_extender" ] }
+}

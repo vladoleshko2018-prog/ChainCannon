@@ -1,0 +1,35 @@
+<h1>Chain Cannon</h1>
+<p><strong>A handheld cannon that fires a grappling hook on a chain. Reel yourself up a cliff, or string a lasting chain between two blocks and climb or slide along it, hand over hand.</strong> Vanilla look: iron, oak and copper in 16x16 pixel art, and real chain links that sag under whoever hangs on them.</p>
+<!-- SCREENSHOT PLACEHOLDER: hero shot, a player hanging from a chain line between two cliffs -->
+
+<h2>Features</h2>
+<ul>
+<li><strong>Grapple mode:</strong> the hook bites into a block and the chain reels you to it. Jump to let go. No fall damage while pulled.</li>
+<li><strong>Chain line mode:</strong> two shots make a lasting chain between two blocks, with a ghost preview. Anyone can hang on it and climb hand over hand, up to 4 players at once. Cut it with shears to get the hook back.</li>
+<li><strong>Sliding:</strong> sneak + back slides down a chain, faster on steep chains (up to 12 blocks a second), with smooth braking and a soft stop at the end.</li>
+<li><strong>Chain Extender:</strong> +16 blocks of range each, up to 3 (80 blocks).</li>
+<li>Hand-over-hand and slide animations in first and third person, seen by everyone. Chain sounds for every grip, slide, impact and snap.</li>
+<li>Server-authoritative and rate-limited; death, logout, teleports, vehicles, elytra and ladders all let go cleanly.</li>
+</ul>
+<!-- GIF PLACEHOLDER: grapple pull up a cliff -->
+<!-- GIF PLACEHOLDER: a long slide down a steep chain -->
+
+<h2>Crafting</h2>
+<ul>
+<li><strong>Chain Cannon:</strong> <code>_ C I / N I I / P _ _</code> (C copper ingot, I iron ingot, N chain, P oak planks, _ empty)</li>
+<li><strong>Grappling Hook x2:</strong> <code>I _ I / _ C _ / _ N _</code></li>
+<li><strong>Chain Extender:</strong> <code>N I N / I C I / N I N</code></li>
+</ul>
+
+<h2>Controls</h2>
+<p>Use fires; sneak + use switches mode; hold use near a chain line to grab it; forward and back climb; sneak + back slides; jump lets go; right-click a chain with shears to cut it. All climbing keys can be rebound under Controls &gt; Chain Cannon.</p>
+
+<h2>Server settings</h2>
+<p><code>/gamerule chainCannonEnabled false</code> turns every cannon off. <code>config/chaincannon.json</code> holds clamped settings for range, speeds, limits and effects (there is no in-game config screen). Data-pack tags: <code>#chaincannon:no_use</code>, <code>#chaincannon:unhookable</code>, <code>#chaincannon:chain_cutters</code>.</p>
+
+<h2>Requirements</h2>
+<p>Minecraft 1.21.1, Fabric Loader 0.16+, Fabric API. <strong>Required on both client and server.</strong> Tested with Sodium, Iris, Lithium and Mod Menu installed. English, Ukrainian, Russian.</p>
+
+<h2>Credits and AI disclosure</h2>
+<p>By LindIce. Code, textures and models: MIT. Sound sources and licenses: see CREDITS.md in the source.</p>
+<p>Chain Cannon was made with AI assistance. The code, the generator that draws the textures, models and icon, and the synthesiser of the 1.0 sounds were written with Claude, an AI assistant by Anthropic, under the author's direction; the author designed, tested and reviewed the mod. The chain sounds are built from sound effects the author generated with ElevenLabs Sound Effects (paid plan, commercial use allowed). No assets are taken from Minecraft, other mods or stock sound sites.</p>
